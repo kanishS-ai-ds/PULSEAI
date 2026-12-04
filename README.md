@@ -6,12 +6,12 @@ A responsive AI chat application built with React, Tailwind CSS, shadcn-style UI
 
 - Node.js 22 or newer
 - A MongoDB instance for the existing backend's account and user routes
-- A Google Gemini API key
+- A Google Gemini API key for a project with Gemini API billing enabled
 
 ## Configure the backend
 
 1. In `pulseworks/TASK`, copy `.env.example` to `.env`.
-2. Set `GEMINI_API_KEY` and configure `URL`, `MONGO_DB_NAME`, and `JWT_SECRET_KEY`.
+2. Set `GEMINI_API_KEY` from a Google AI Studio project with billing enabled, and configure `URL`, `MONGO_DB_NAME`, and `JWT_SECRET_KEY`.
 3. Install and start the backend:
 
    ```powershell

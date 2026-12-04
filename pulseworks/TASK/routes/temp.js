@@ -56,7 +56,29 @@ router.post("/chat", async (req, res) => {
         }
         return res.json({ reply });
     } catch (error) {
-        console.error("Gemini chat request failed:", error instanceof Error ? error.message : error);
+        const status = Number(error?.status ?? error?.code);
+        console.error(
+            "Gemini chat request failed:",
+            status || "unknown status",
+            error instanceof Error ? error.message : error
+        );
+
+        if (status === 403) {
+            return res.status(503).json({
+                message: "Gemini access is unavailable for this project. Enable billing for its Google AI Studio project, then try again.",
+            });
+        }
+        if (status === 401) {
+            return res.status(503).json({
+                message: "Gemini rejected the server API key. Check GEMINI_API_KEY in the backend environment.",
+            });
+        }
+        if (status === 429) {
+            return res.status(503).json({
+                message: "The Gemini project has reached its quota. Check its quota or billing, then try again.",
+            });
+        }
+
         return res.status(502).json({ message: "Gemini is temporarily unavailable. Please try again." });
     }
 });

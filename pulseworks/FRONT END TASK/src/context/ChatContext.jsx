@@ -62,7 +62,12 @@ export function ChatProvider({ children }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message,
-          history: previousMessages.slice(-20).map(({ role, content: text }) => ({
+          history: previousMessages
+            .filter((item, index, items) => item.role === "user"
+              ? items[index + 1]?.role === "assistant"
+              : items[index - 1]?.role === "user")
+            .slice(-20)
+            .map(({ role, content: text }) => ({
             role: role === "assistant" ? "assistant" : "user",
             content: text,
           })),
